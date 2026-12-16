@@ -16,6 +16,17 @@ enum class TypewriterTheme(val key: String) {
     }
 }
 
+enum class SoundPreset(val key: String, val displayName: String) {
+    REMINGTON("remington", "Remington (1920s)"),
+    UNDERWOOD("underwood", "Underwood No. 5 (1940s)"),
+    IBM_SELECTRIC("ibm_selectric", "IBM Selectric (1961)");
+
+    companion object {
+        fun fromKey(key: String?): SoundPreset =
+            entries.firstOrNull { it.key == key } ?: REMINGTON
+    }
+}
+
 class KeyboardPreferences(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("vintage_typewriter_prefs", Context.MODE_PRIVATE)
@@ -29,16 +40,20 @@ class KeyboardPreferences(context: Context) {
         set(value) = prefs.edit().putInt("custom_bg_color", value).apply()
 
     var keyboardHeightPercent: Int
-        get() = prefs.getInt("keyboard_height_percent", 100)
-        set(value) = prefs.edit().putInt("keyboard_height_percent", value.coerceIn(85, 120)).apply()
+        get() = prefs.getInt("keyboard_height_percent", 100).coerceIn(85, 125)
+        set(value) = prefs.edit().putInt("keyboard_height_percent", value.coerceIn(85, 125)).apply()
 
     var keySizePercent: Int
-        get() = prefs.getInt("key_size_percent", 100)
-        set(value) = prefs.edit().putInt("key_size_percent", value.coerceIn(88, 112)).apply()
+        get() = prefs.getInt("key_size_percent", 100).coerceIn(85, 115)
+        set(value) = prefs.edit().putInt("key_size_percent", value.coerceIn(85, 115)).apply()
 
     var soundEnabled: Boolean
         get() = prefs.getBoolean("sound_enabled", true)
         set(value) = prefs.edit().putBoolean("sound_enabled", value).apply()
+
+    var soundPreset: SoundPreset
+        get() = SoundPreset.fromKey(prefs.getString("sound_preset", SoundPreset.REMINGTON.key))
+        set(value) = prefs.edit().putString("sound_preset", value.key).apply()
 
     var soundVolume: Int
         get() = prefs.getInt("sound_volume", 75)
@@ -47,6 +62,14 @@ class KeyboardPreferences(context: Context) {
     var vibrationEnabled: Boolean
         get() = prefs.getBoolean("vibration_enabled", true)
         set(value) = prefs.edit().putBoolean("vibration_enabled", value).apply()
+
+    var glideTypingEnabled: Boolean
+        get() = prefs.getBoolean("glide_typing_enabled", true)
+        set(value) = prefs.edit().putBoolean("glide_typing_enabled", value).apply()
+
+    var doubleSpacePeriod: Boolean
+        get() = prefs.getBoolean("double_space_period", true)
+        set(value) = prefs.edit().putBoolean("double_space_period", value).apply()
 
     var activeLanguage: String
         get() = prefs.getString("active_language", "en") ?: "en"
