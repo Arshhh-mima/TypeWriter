@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Vintage Typewriter Keyboard" android:textSize="24sp" android:textStyle="bold"
+            android:paddingBottom="12dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Enable the keyboard, select it as your default input method, then try typing in any app."
+            android:textSize="16sp" android:paddingBottom="20dp" />
+        <Button android:id="@+id/btnEnableIme" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1. Enable keyboard" />
+        <Button android:id="@+id/btnSelectDefault" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2. Select as default keyboard" />
+        <Button android:id="@+id/btnRequestMic" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Allow microphone for voice typing" />
+        <Button android:id="@+id/btnOpenSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Keyboard settings" />
+    </LinearLayout>
+</ScrollView>

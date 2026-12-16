@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Vintage Typewriter Keyboard</string>
+    <string name="voice_listening">Listening… Speak now</string>
+    <string name="voice_permission_needed">Microphone permission is needed for voice typing.</string>
+</resources>
