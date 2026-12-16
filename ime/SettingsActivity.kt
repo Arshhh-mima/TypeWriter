@@ -31,9 +31,14 @@ class SettingsActivity : AppCompatActivity() {
         }
         container.addView(title)
 
-        // Theme selector
+        val themeLabel = TextView(this).apply {
+            text = "Keyboard Theme"
+            setPadding(0, 24, 0, 8)
+        }
+        container.addView(themeLabel)
+
         val themeGroup = RadioGroup(this).apply {
-            setPadding(0, 24, 0, 24)
+            setPadding(0, 8, 0, 20)
         }
         TypewriterTheme.entries.forEach { theme ->
             val radio = RadioButton(this).apply {
@@ -46,7 +51,26 @@ class SettingsActivity : AppCompatActivity() {
         }
         container.addView(themeGroup)
 
-        // Sound toggle
+        val presetLabel = TextView(this).apply {
+            text = "Mechanical Sound Preset"
+            setPadding(0, 16, 0, 8)
+        }
+        container.addView(presetLabel)
+
+        val presetGroup = RadioGroup(this).apply {
+            setPadding(0, 8, 0, 20)
+        }
+        SoundPreset.entries.forEach { preset ->
+            val radio = RadioButton(this).apply {
+                text = preset.displayName
+                id = preset.ordinal + 200
+                isChecked = prefs.soundPreset == preset
+                setOnClickListener { prefs.soundPreset = preset }
+            }
+            presetGroup.addView(radio)
+        }
+        container.addView(presetGroup)
+
         val soundSwitch = Switch(this).apply {
             text = "Mechanical Typewriter Sound"
             isChecked = prefs.soundEnabled
@@ -54,7 +78,12 @@ class SettingsActivity : AppCompatActivity() {
         }
         container.addView(soundSwitch)
 
-        // Sound volume
+        val volumeLabel = TextView(this).apply {
+            text = "Sound Volume"
+            setPadding(0, 16, 0, 4)
+        }
+        container.addView(volumeLabel)
+
         val volumeSeek = SeekBar(this).apply {
             max = 100
             progress = prefs.soundVolume
@@ -68,7 +97,20 @@ class SettingsActivity : AppCompatActivity() {
         }
         container.addView(volumeSeek)
 
-        // Vibration toggle
+        val glideSwitch = Switch(this).apply {
+            text = "Glide / Slide Typing"
+            isChecked = prefs.glideTypingEnabled
+            setOnCheckedChangeListener { _, checked -> prefs.glideTypingEnabled = checked }
+        }
+        container.addView(glideSwitch)
+
+        val doubleSpaceSwitch = Switch(this).apply {
+            text = "Double-Space Period"
+            isChecked = prefs.doubleSpacePeriod
+            setOnCheckedChangeListener { _, checked -> prefs.doubleSpacePeriod = checked }
+        }
+        container.addView(doubleSpaceSwitch)
+
         val vibSwitch = Switch(this).apply {
             text = "Typing Vibration"
             isChecked = prefs.vibrationEnabled
@@ -76,9 +118,14 @@ class SettingsActivity : AppCompatActivity() {
         }
         container.addView(vibSwitch)
 
-        // Keyboard height
+        val heightLabel = TextView(this).apply {
+            text = "Keyboard Height (85% - 125%)"
+            setPadding(0, 16, 0, 4)
+        }
+        container.addView(heightLabel)
+
         val heightSeek = SeekBar(this).apply {
-            max = 35
+            max = 40
             progress = prefs.keyboardHeightPercent - 85
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -89,6 +136,25 @@ class SettingsActivity : AppCompatActivity() {
             })
         }
         container.addView(heightSeek)
+
+        val keySizeLabel = TextView(this).apply {
+            text = "Key Size (85% - 115%)"
+            setPadding(0, 16, 0, 4)
+        }
+        container.addView(keySizeLabel)
+
+        val keySizeSeek = SeekBar(this).apply {
+            max = 30
+            progress = prefs.keySizePercent - 85
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
+                    if (fromUser) prefs.keySizePercent = progress + 85
+                }
+                override fun onStartTrackingTouch(sb: SeekBar?) {}
+                override fun onStopTrackingTouch(sb: SeekBar?) {}
+            })
+        }
+        container.addView(keySizeSeek)
 
         setContentView(scroll)
     }
